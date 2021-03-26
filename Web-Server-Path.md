@@ -4,9 +4,10 @@ This tool is used to generate documentation sections for web server paths.
 - [Import](#import)
 - [Section](#section)
 - [Helper Methods](#helper-methods)
- - [HTTPMethod](#httpmethod-enum)
- - [HTTPPath](#httppath)
- - [Parameter](#parameter)
+  - [HTTPMethod](#httpmethod-enum)
+  - [HTTPPath](#httppath)
+  - [Parameter](#parameter)
+  - [Parameters](#parameters)
 
 ## Import
 ```python
@@ -163,4 +164,82 @@ The `load()` class method can be used to get a Parameter object from the output 
 >>> data = {'name': 'test', 'value_type': 'bool', 'required': True}
 >>> Parameter.load(data)
 <Parameter: test>
+```
+
+### Parameters
+The `Parameters` class represents a list of parameters, as well as having a `notes` property that can be used to store extra information about a parameter set. This class contains many convenience features.
+
+The `Parameters` class contains the following internal properties:
+```python
+class Parameters:
+    parameters: list[Parameter]
+    notes: str
+```
+
+Initialization takes two arguments: `parameters` and `notes`. Both of these are optional. If not set, `parameters` is set to an empty list, and `notes` is set to `None`. `parameters` must be a list of `Parameter` objects, while `notes` must be a string
+
+When initializing a `Parameters` object with only one `Parameter` object, you can simply set `parameters` to the single object rather than a list with only one entry. This is a convenience feature and is optional.
+```python
+>>> param = Parameter('test')
+
+>>> Parameters([param]) # "technically correct" way
+<Parameters: [<Parameter: test>]>
+
+>>> Parameters(param) # convenient way
+<Parameters: [<Parameter: test>]>
+```
+
+`Parameters` objects have custom `repr()` and `str()` values that allow for a better visualization of the parameters contained in the object.
+```python
+>>> Parameters([Parameter('test1'), Parameter('test2')])
+<Parameters: [<Parameter: test1>, <Parameter: test2>]>
+
+>>> Parameters([Parameter('test1'), Parameter('test2')], "Test parameters.")
+<Parameters: [<Parameter: test1>, <Parameter: test2>, notes: "Test parameters."]>
+
+>>> str(Parameters([Parameter('test1'), Parameter('test2')]))
+'[<Parameter: test1>, <Parameter: test2>]'
+
+>>> str(Parameters([Parameter('test1'), Parameter('test2')], "Test parameters."))
+'[<Parameter: test1>, <Parameter: test2>, notes: "Test parameters."]'
+```
+
+`Parameters` objects can be accessed like arrays. Using array accessors on the object itself is a shortcut for the `parameters` property. This works for both getting and setting, but not for the `del` keyword.
+
+```python
+>>> a = Parameters(Parameter('test'))
+<Parameters: [<Parameter: test>]>
+
+>>> a.parameters[0]
+<Parameter: test>
+
+>>> a[0]
+<Parameter: test>
+```
+
+You can get the number of parameters in a `Parameters` object by using the `len()` function.
+```python
+>>> a = Parameters(Parameter('test'))
+<Parameters: [<Parameter: test>]>
+
+>>> len(a)
+1
+```
+
+`Parameters` objects are iterable. Iterating over the `Parameters` object itself is a shortcut for iterating over the `parameters` property.
+```python
+params = Parameters([
+    Parameter('test1'),
+    Parameter('test2'),
+    Parameter('test3')
+])
+
+for param in params:
+    print(param)
+```
+Output:
+```
+optional parameter "test1"
+optional parameter "test2"
+optional parameter "test3"
 ```
