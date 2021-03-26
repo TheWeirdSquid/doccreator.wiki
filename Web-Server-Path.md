@@ -78,8 +78,8 @@ HTTPPath has a custom `str()` and `repr()` value, as seen below:
 >>> HTTPPath('/test')
 <HTTPPath: "/test" via GET>
 
->>> str(HTTPPath('/test'))
-'<HTTPPath: "/test" via GET>'
+>>> str(HTTPPath('/teams'))
+'"/teams" via GET'
 ```
 
 HTTPPath's `obj` property can be used to access the data stored in the class in a JSON dumpable way. The output of this is shown below:
