@@ -245,3 +245,14 @@ optional parameter "test3"
 ```
 
 You can add multiple `Parameter` objects after initialization by using the `add(*params)` function.
+
+The `obj` property contains a JSON dumpable representation of the data in the class. The `notes` field will not appear unless `notes` is set.
+```python
+>>> Parameters([Parameter('test1'), Parameter('test2')]).obj
+{'parameters': [{'name': 'test1', 'value_type': 'null', 'required': False, 'default': None}, {'name': 'test2', 'value_type': 'null', 'required': False, 'default': None}]}
+
+>>> Parameters([Parameter('test1'), Parameter('test2')], "Test parameters.").obj
+{'parameters': [{'name': 'test1', 'value_type': 'null', 'required': False, 'default': None}, {'name': 'test2', 'value_type': 'null', 'required': False, 'default': None}], 'notes': 'Test parameters.'}
+```
+
+The `load()` class method allows you to get a `Parameters` object from the output of `obj`.
