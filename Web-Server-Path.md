@@ -243,3 +243,5 @@ optional parameter "test1"
 optional parameter "test2"
 optional parameter "test3"
 ```
+
+You can add multiple `Parameter` objects after initialization by using the `add(*params)` function.
