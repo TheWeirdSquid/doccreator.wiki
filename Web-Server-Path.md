@@ -1,6 +1,13 @@
 # Web Server Path
 This tool is used to generate documentation sections for web server paths.
 
+- [Import](#import)
+- [Section](#section)
+- [Helper Methods](#helper-methods)
+ - [HTTPMethod](#httpmethod-enum)
+ - [HTTPPath](#httppath)
+ - [Parameter](#parameter)
+
 ## Import
 ```python
 from doccreator.webserver.path import *
@@ -93,4 +100,67 @@ You can turn the output of the `obj` property back into an HTTPPath object by us
 >>> data = {'url': '/test', 'method': 'GET'}
 >>> HTTPPath.load(data)
 <HTTPPath: "/test" via GET>
+```
+
+### Parameter
+The `Parameter` class represents a parameter that a path will take, whether it's a query parameter or a request parameter. For an object representing all the parameters a path will take, see [Parameters](#parameters)
+
+The `Parameter` class has the following settable internal properties:
+```python
+class Parameter:
+    name: str
+    value_type: str
+    required: bool
+    default: str
+    description: str
+```
+
+The initialization method's arguments are the same as its internal properties, but they're all optional. Full syntax:
+```python
+Parameter(name, value_type, required, default, description)
+```
+
+A list of each argument's default is below.
+
+| Name | Default Value |
+|---|---|
+| `name` | `''` |
+| `value_type` | `'null'` |
+| `required` | `False` |
+| `default` | `None` |
+| `description` | `None` |
+
+The `Parameter` object has a custom `repr()` value, as shown below:
+```python
+>>> Parameter('test', 'bool', False)
+<Parameter: test>
+```
+
+The `Parameter` object has a custom `str()` value which changes depending on whether or not the `required` property is `True`:
+```python
+>>> str(Parameter('test', 'bool', False))
+'optional parameter "test"'
+
+>>> str(Parameter('test', 'bool', True))
+'required parameter "test"'
+```
+
+The `obj` property of a Parameter object is a JSON dumpable representation of the data stored in the class. The `default` field will only appear if `required` is set to `False`, and the `description` field will only appear if the description is set.
+```python
+>>> Parameter('test', 'bool', False, True).obj
+{'name': 'test', 'value_type': 'bool', 'required': False, 'default': True}
+
+>>> Parameter('test', 'bool', True, True).obj
+{'name': 'test', 'value_type': 'bool', 'required': True}
+
+>>> Parameter('test', 'bool', False, True, "A test parameter for use in the documentation.").obj
+{'name': 'test', 'value_type': 'bool', 'required': False, 'default': True, 'description': 'A test parameter for use in the documentation.'}
+```
+
+The `load()` class method can be used to get a Parameter object from the output of the `obj` property.
+
+```python
+>>> data = {'name': 'test', 'value_type': 'bool', 'required': True}
+>>> Parameter.load(data)
+<Parameter: test>
 ```
