@@ -9,13 +9,6 @@ from doccreator.webserver.path import *
 ## Section
 The section object is the main class that contains all the information about the section of the documentation, as well as the main load, save, and render methods.
 
-```python
-Section(
-  title: str = 'Untitled Section',
-  
-)
-```
-
 ## Helper Methods
 
 ### HTTPMethod (Enum)
